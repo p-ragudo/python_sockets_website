@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Home</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">RAGUDO<span>PAOLO</span></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/media">Media</a>
+            <a href="/game">Game</a>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-content">
+            <h1>Parallel and <br><span class="gradient-text">Distributed <br>Systems.</span></h1>
+            <p>Efficiently managing raw TCP streams through custom binary parsing and multi-threading to ensure fast, concurrent data processing.</p>
+            <div class="cta-group">
+                <a href="/media" class="btn primary">Explore Media</a>
+                <a href="/about" class="btn primary">Technical Specs</a>
+                <a href="/game" class="btn secondary">Play Game</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="code-card">
+                <pre><code>while True:
+    conn, addr = s.accept()
+    Thread(target=h, args=(conn,)).start()</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h3>Multi-Threaded</h3>
+            <p>Handling multiple clients simultaneously without blocking the main event loop.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📦</div>
+            <h3>Binary Parsing</h3>
+            <p>Efficiently serving images, audio, and video via raw byte-stream delivery.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🛡️</div>
+            <h3>Socket Logic</h3>
+            <p>Built from the ground up using Python's low-level socket module.</p>
+        </div>
+    </section>
+</body>
+</html>

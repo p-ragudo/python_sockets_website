@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game.css">
+    <title>Game</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">RAGUDO<span>PAOLO</span></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/media">Media</a>
+            <a href="/game">Game</a>
+        </div>
+    </nav>
+
+    <header class="media-header">
+        <h1>Neon <span class="gradient-text">Bounce</span></h1>
+    </header>
+
+    <main class="game-container">
+        <div class="canvas-wrapper">
+            <div id="game-score">0</div>
+            
+            <canvas id="gameCanvas" width="400" height="500"></canvas>
+            
+            <div id="overlay" class="game-overlay">
+                <h2 id="status-text">Click to Initialize</h2>
+                <p class="sub-text">Tap to jump</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>

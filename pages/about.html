@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>About</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">RAGUDO<span>PAOLO</span></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/media">Media</a>
+            <a href="/game">Game</a>
+        </div>
+    </nav>
+
+    <header class="media-header">
+        <h1><span class="gradient-text">About</span></h1>
+        <p>A deep dive into the low-level socket implementation and concurrent handling.</p>
+    </header>
+
+    <main class="about-container">
+        <div class="tech-row">
+            <div class="tech-text">
+                <span class="badge">Networking</span>
+                <h3>Socket-Level Communication</h3>
+                <p>Unlike high-level frameworks, this server interacts directly with the <strong>TCP/IP stack</strong>. By binding to a port and listening for raw byte streams, we manually implement the HTTP/1.1 protocol handling.</p>
+            </div>
+            <div class="tech-card">
+                <div class="code-header">server.py</div>
+                <pre><code>s = socket.socket()
+s.bind(('0.0.0.0', 8080))
+s.listen(1)</code></pre>
+            </div>
+        </div>
+
+        <div class="tech-row reverse">
+            <div class="tech-card">
+                <div class="code-header">threading logic</div>
+                <pre><code>while True:
+    conn = server_socket.accept()
+    threading.Thread(...).start()</code></pre>
+            </div>
+            <div class="tech-text">
+                <span class="badge">Concurrency</span>
+                <h3>Multi-Client Handling</h3>
+                <p>To satisfy the requirement for <strong>Multiple Client Handling</strong>, the server spawns a new thread for every incoming connection. This ensures that a heavy video stream on the Media page doesn't block the rest of the site.</p>
+            </div>
+        </div>
+
+        <div class="tech-row">
+            <div class="tech-text">
+                <span class="badge">Content Type</span>
+                <h3>Binary Stream Delivery</h3>
+                <p>Every file is parsed for its extension to determine the correct <strong>MIME type</strong>. Static assets like MP4s and JPGs are read in binary mode (<code>rb</code>) and piped directly to the socket.</p>
+            </div>
+            <div class="tech-card">
+                <div class="code-header">content type</div>
+                <pre><code>f"HTTP/1.1 {status}"
+f"Content-Type: {content_type}"
+f"Content-Length: {len(content)}"
+"Connection: close"</code></pre>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

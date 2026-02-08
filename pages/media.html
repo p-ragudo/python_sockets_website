@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Media</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">RAGUDO<span>PAOLO</span></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/media">Media</a>
+            <a href="/game">Game</a>
+        </div>
+    </nav>
+
+    <header class="media-header">
+        <h1>Multimedia <span class="gradient-text">Assets</span></h1>
+        <p>All assets below are served as raw binary streams through our multi-threaded Python socket architecture.</p>
+    </header>
+
+    <section class="media-grid">
+        <div class="media-card">
+            <div class="card-info">
+                <span class="badge">Static Image</span>
+                <h3>Visual Rendering</h3>
+            </div>
+            <div class="asset-container">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800" alt="Cybersecurity">
+            </div>
+            <p class="card-desc">Served with <code>image/jpeg</code> or <code>image/png</code> MIME types.</p>
+        </div>
+
+        <div class="media-card">
+            <div class="card-info">
+                <span class="badge">Audio Stream</span>
+                <h3>Sonic Waves</h3>
+            </div>
+            <div class="asset-container audio-wrap">
+                <audio controls>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            <p class="card-desc">Handled via <code>audio/mpeg</code> binary stream processing.</p>
+        </div>
+
+        <div class="media-card">
+            <div class="card-info">
+                <span class="badge">Video Render</span>
+                <h3>Motion Graphics</h3>
+            </div>
+            <div class="asset-container">
+                <video controls>
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+            <p class="card-desc">Streamed using <code>video/mp4</code> with full playback control.</p>
+        </div>
+    </section>
+</body>
+</html>
